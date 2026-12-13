@@ -12,8 +12,8 @@
   <title>Blemo — Make time for what matters</title>
   <link rel="icon" href="assets/icon.png">
   <link rel="preload" href="assets/Nunito_900Black.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="app.js?v=2" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to content</a>
@@ -43,11 +43,14 @@
 
       <div class="preview">
         <div class="garden">
-          <div class="phone" id="phone-preview" role="img" aria-label="Blemo iPhone preview: a reading routine, daily app limits, a goal trail, and the block screen with your personal note.">
-            <img class="phone-screen" data-preview-screen src="assets/home.webp" width="600" height="1290" alt="" fetchpriority="high">
-            <img class="phone-screen" data-preview-screen src="assets/limits.webp" width="540" height="1161" alt="" hidden>
-            <img class="phone-screen" data-preview-screen src="assets/trail.webp" width="540" height="1161" alt="" hidden>
-            <div class="phone-screen block-screen" data-preview-screen hidden aria-hidden="true">
+          <div class="phone" id="phone-preview" role="img" aria-label="Blemo iPhone preview: someone taps a distracting app during their goal time, and Blemo shows the block screen with their own note.">
+            <div class="phone-screen springboard" data-springboard aria-hidden="true">
+              <div class="sb-status"><span>3:58</span><span class="block-island"></span><span class="sb-battery"></span></div>
+              <div class="sb-grid"><span class="sb-app sb-target"><span class="sb-icon" style="background:linear-gradient(145deg,#f58529,#dd2a7b,#8134af)">📸</span><span class="sb-name">Social</span></span><span class="sb-app"><span class="sb-icon" style="background:linear-gradient(145deg,#ff4d4d,#b3001b)">▶️</span><span class="sb-name">Videos</span></span><span class="sb-app"><span class="sb-icon" style="background:linear-gradient(145deg,#5b8def,#3557c9)">💬</span><span class="sb-name">Chat</span></span><span class="sb-app"><span class="sb-icon" style="background:linear-gradient(145deg,#7c5cff,#4a2fc0)">🎮</span><span class="sb-name">Games</span></span><span class="sb-app"><span class="sb-icon" style="background:linear-gradient(145deg,#ffb347,#ff7b29)">🛍️</span><span class="sb-name">Shop</span></span><span class="sb-app"><span class="sb-icon" style="background:linear-gradient(145deg,#ff5f8f,#c2185b)">🎵</span><span class="sb-name">Music</span></span><span class="sb-app"><span class="sb-icon" style="background:linear-gradient(145deg,#dff0c8,#bfe0a0)"><img src="assets/icon.png" alt="" width="64" height="64"></span><span class="sb-name">Blemo</span></span><span class="sb-app"><span class="sb-icon" style="background:linear-gradient(145deg,#ffe08a,#ffb347)">🌅</span><span class="sb-name">Photos</span></span><span class="sb-app"><span class="sb-icon" style="background:linear-gradient(145deg,#e9e9e9,#bdbdbd)">📰</span><span class="sb-name">News</span></span><span class="sb-app"><span class="sb-icon" style="background:linear-gradient(145deg,#8fdc9a,#3fa35a)">🗺️</span><span class="sb-name">Maps</span></span><span class="sb-app"><span class="sb-icon" style="background:linear-gradient(145deg,#fff3a6,#ffd84d)">📝</span><span class="sb-name">Notes</span></span><span class="sb-app"><span class="sb-icon" style="background:linear-gradient(145deg,#7cc4ff,#2f80d1)">⛅</span><span class="sb-name">Weather</span></span></div>
+              <div class="sb-dock"><span class="sb-icon" style="background:linear-gradient(145deg,#7ee08a,#2fb34a)">📞</span><span class="sb-icon" style="background:linear-gradient(145deg,#7cc4ff,#2f80d1)">✉️</span><span class="sb-icon" style="background:linear-gradient(145deg,#f2f2f2,#cfcfcf)">🧭</span><span class="sb-icon" style="background:linear-gradient(145deg,#d9d9d9,#8a8a8a)">📷</span></div>
+              <span class="sb-finger"></span>
+            </div>
+            <div class="phone-screen block-screen" data-block-screen aria-hidden="true">
               <span class="block-island"></span>
               <div class="block-copy">
                 <img src="assets/proud.webp" width="80" height="80" alt="">

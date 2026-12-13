@@ -117,3 +117,24 @@ details[open] summary::after{content:"−"}
 }
 @media(max-width:365px){.bottom-cta img{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Hero phone story: iPhone home screen, a tap on a distracting app, then Blemo's block screen. */
+.phone .phone-screen{position:absolute;inset:0}
+.springboard{background:linear-gradient(165deg,#bfe3c9 0%,#8cc7a4 45%,#4f8f73 100%);font-family:system-ui,-apple-system,sans-serif;transition:transform .45s var(--ease),filter .45s var(--ease)}
+.sb-status{position:absolute;top:0;left:0;right:0;height:11%;display:flex;align-items:center;justify-content:space-between;padding:0 9cqw 0 11cqw;color:#fff;font-size:4.6cqw;font-weight:700}
+.sb-status .block-island{position:static;width:30%;height:34%;transform:translateX(2cqw)}
+.sb-battery{width:7.5cqw;height:3.6cqw;border:.5cqw solid #fff;border-radius:1.2cqw;background:linear-gradient(90deg,#fff 70%,transparent 70%) content-box;padding:.4cqw}
+.sb-grid{position:absolute;top:15%;left:6cqw;right:6cqw;display:grid;grid-template-columns:repeat(4,1fr);row-gap:5.5cqw;justify-items:center}
+.sb-app{display:flex;flex-direction:column;align-items:center;gap:1.4cqw}
+.sb-icon{display:grid;place-items:center;width:15.5cqw;height:15.5cqw;border-radius:3.8cqw;font-size:8cqw;line-height:1;box-shadow:0 .8cqw 1.6cqw #1d3a2a33;overflow:hidden;transition:transform .2s ease}
+.sb-icon img{width:100%;height:100%;object-fit:cover}
+.sb-name{color:#fff;font-size:3.1cqw;font-weight:600;text-shadow:0 .3cqw .8cqw #0004}
+.sb-dock{position:absolute;left:4cqw;right:4cqw;bottom:3.5%;height:21cqw;border-radius:7cqw;background:#ffffff4d;backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:space-around;padding:0 3cqw}
+.sb-finger{position:absolute;width:13cqw;height:13cqw;border-radius:50%;background:#ffffffb3;border:.7cqw solid #fff;box-shadow:0 0 0 0 #ffffff80;opacity:0;transform:translate(-50%,-50%) scale(1.4);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.phone[data-stage="tap"] .sb-finger,.phone[data-stage="open"] .sb-finger{opacity:1;transform:translate(-50%,-50%) scale(1);animation:tap-ring .6s ease-out .15s}
+.phone[data-stage="tap"] .sb-target .sb-icon{transform:scale(.88)}
+.phone[data-stage="open"] .springboard{transform:scale(1.08);filter:blur(1px)}
+.phone[data-stage="open"] .sb-finger{opacity:0}
+.phone .block-screen{opacity:0;transform:scale(.18);transition:opacity .3s ease,transform .45s var(--ease);pointer-events:none}
+.phone[data-stage="open"] .block-screen{opacity:1;transform:none}
+@keyframes tap-ring{from{box-shadow:0 0 0 0 #ffffffb3}to{box-shadow:0 0 0 7cqw #fff0}}
+@media(prefers-reduced-motion:reduce){.phone .block-screen{transition:none}}
