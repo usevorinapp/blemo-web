@@ -120,7 +120,7 @@ details[open] summary::after{content:"−"}
 /* Hero phone walkthrough: Home, Your goals, New goal (typed and scrolled), block screens, back Home. */
 .phone{--u:calc(100cqw/390)}
 .phone .phone-screen{position:absolute;inset:0;opacity:0;transform:translateX(6%);transition:opacity .4s ease,transform .5s var(--ease);pointer-events:none}
-.phone[data-stage="home"] [data-screen="home"],.phone[data-stage="goals"] [data-screen="goals"],.phone[data-stage="create"] [data-screen="create"],.phone[data-stage="block"] .block-screen{opacity:1;transform:none}
+.phone[data-stage="home"] [data-screen="home"],.phone[data-stage="goals"] [data-screen="goals"],.phone[data-stage="create"] [data-screen="create"],.phone[data-stage="block"] .block-screen,.phone[data-stage="feed"] [data-screen="feed"],.phone[data-stage="block"] [data-screen="feed"]{opacity:1;transform:none}
 .phone [data-screen="create"]{transform:translateY(100%);transition:transform .55s var(--ease),opacity .2s ease}
 .phone .block-screen{transform:scale(.94)}
 .tap-dot{position:absolute;width:calc(var(--u)*46);height:calc(var(--u)*46);border-radius:50%;background:#ffffffa6;border:calc(var(--u)*3) solid #fff;box-shadow:0 0 calc(var(--u)*10) #0003;transform:translate(-50%,-50%) scale(1.5);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
@@ -166,3 +166,28 @@ details[open] summary::after{content:"−"}
 .ng-primary.done{background:#32845C}
 .ng-auto{margin-top:calc(var(--u)*12);text-align:center;font-size:calc(var(--u)*13);color:#687262}
 @media(prefers-reduced-motion:reduce){.phone .phone-screen{transition:none}}
+/* A video app being scrolled, until the goal starts and the block screen pops up. */
+.feed{background:#000;overflow:hidden;font-family:system-ui,-apple-system,sans-serif}
+.phone[data-stage="block"] .block-screen{z-index:2;transition:opacity .25s ease,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.feed-track{position:absolute;inset:0;transition:transform .6s cubic-bezier(.3,.8,.3,1)}
+.feed-card{position:relative;height:100%;overflow:hidden;background:linear-gradient(160deg,var(--a),var(--b))}
+.feed-card .blob{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;left:-10%;top:18%;background:#ffffff33;filter:blur(calc(var(--u)*18))}
+.feed-card .blob2{left:45%;top:48%;width:55%;background:#00000033}
+.feed-rail{position:absolute;right:calc(var(--u)*12);bottom:calc(var(--u)*150);display:grid;gap:calc(var(--u)*18);justify-items:center;color:#fff}
+.feed-rail span{display:grid;justify-items:center;gap:calc(var(--u)*3)}
+.feed-rail svg{width:calc(var(--u)*34);height:calc(var(--u)*34);fill:#fff;filter:drop-shadow(0 1px 2px #0005)}
+.feed-rail small{font-size:calc(var(--u)*12);font-weight:600}
+.feed-cap{position:absolute;left:calc(var(--u)*16);right:calc(var(--u)*80);bottom:calc(var(--u)*70);display:grid;gap:calc(var(--u)*8);color:#fff}
+.feed-cap b{font-size:calc(var(--u)*16)}
+.feed-cap i{display:block;height:calc(var(--u)*10);border-radius:99px;background:#ffffffb3}
+.feed-cap i.short{width:60%}
+.feed-status{position:absolute;top:0;left:0;right:0;height:calc(var(--u)*54);display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--u)*30) 0 calc(var(--u)*40);color:#fff;font-weight:700;font-size:calc(var(--u)*16);z-index:1}
+.feed-status .block-island{position:static;width:calc(var(--u)*120);height:calc(var(--u)*34);margin-top:calc(var(--u)*4)}
+.feed-status [data-feed-time]{display:inline-block;min-width:calc(var(--u)*44);transition:transform .2s}
+.feed-status [data-feed-time].flip{transform:scale(1.25);color:#ffd84d}
+.feed-sys{display:flex;align-items:flex-end;gap:calc(var(--u)*2)}
+.feed-sys i{display:block;width:calc(var(--u)*3.5);background:#fff;border-radius:1px}
+.feed-sys i:nth-child(1){height:calc(var(--u)*5)}.feed-sys i:nth-child(2){height:calc(var(--u)*8)}.feed-sys i:nth-child(3){height:calc(var(--u)*11)}
+.feed-sys b{margin-left:calc(var(--u)*6);width:calc(var(--u)*24);height:calc(var(--u)*11);border-radius:calc(var(--u)*3);border:calc(var(--u)*1.5) solid #fff;background:linear-gradient(90deg,#fff 75%,transparent 75%) content-box;padding:calc(var(--u)*1.5)}
+.tap-dot.swipe{opacity:1;transform:translate(-50%,-50%);animation:swipe-up .6s ease-in-out}
+@keyframes swipe-up{from{top:72%}to{top:38%;opacity:.2}}

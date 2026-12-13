@@ -1,19 +1,19 @@
-// Hero phone walkthrough, like an App Store preview:
-// Home → Your goals → tap "Create a goal" → type a name and a note → scroll to the days and times →
-// Create goal → a few block screens with different goals' notes → back Home, and again.
-// It runs while the phone is on screen. With reduced motion it simply shows the block screen.
+// Hero phone walkthrough, like an App Store preview. For each of four goals:
+// Your goals → tap "Create a goal" → type its name and note → scroll to the days and times → Create goal →
+// later, scrolling a video app → the clock reaches the goal time → Blemo's block screen pops up with that note.
+// It runs while the phone is on screen. With reduced motion it simply shows one block screen.
 const phone = document.getElementById('phone-preview');
 const tap = phone.querySelector('[data-tap]');
 const $ = selector => phone.querySelector(selector);
+const $$ = selector => [...phone.querySelectorAll(selector)];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const blockText = $('[data-block-text]');
 
-const NEW_GOAL = { name: 'Gym', note: 'Gym time. Let’s go 💪', days: [1, 3, 5], start: '7:00 AM', end: '8:00 AM' };
-const BLOCKS = [
-  ['Day 4 of Gym', '“Gym time. Let’s go 💪”', '8:00 AM'],
-  ['Day 8 of Study', '“Time for Harry Potter 🧙”', '4:00 PM'],
-  ['Day 12 of Walk', '“Let’s go for a walk with Dad 🌳”', '6:30 PM'],
-  ['Day 21 of SAT Prep', '“SAT prep time 📚”', '9:00 PM'],
+const GOALS = [
+  { name: 'Gym', note: 'Gym time. Let’s go 💪', days: [1, 3, 5], start: '7:00 AM', end: '8:00 AM', before: '6:59' , now: '7:00' },
+  { name: 'Piano', note: 'Learn a little piano today 🎹', days: null, start: '5:30 PM', end: '6:00 PM', before: '5:29', now: '5:30' },
+  { name: 'Walk the dog', note: 'Take Max for a walk 🐕', days: null, start: '6:30 PM', end: '7:00 PM', before: '6:29', now: '6:30' },
+  { name: 'SAT Prep', note: 'SAT prep time 📚', days: [0, 1, 2, 3, 4], start: '9:00 PM', end: '10:00 PM', before: '8:59', now: '9:00' },
 ];
 let timers = [];
 let running = false;
@@ -22,30 +22,28 @@ const later = (ms, fn) => timers.push(setTimeout(fn, ms));
 const stage = name => { phone.dataset.stage = name; };
 
 function tapAt(x, y) {
+  tap.classList.remove('on', 'swipe');
   tap.style.left = `${x}%`;
   tap.style.top = `${y}%`;
-  tap.classList.remove('on');
-  void tap.offsetWidth; // restart the ring
+  void tap.offsetWidth; // restart the animation
   tap.classList.add('on');
-  later(650, () => tap.classList.remove('on'));
+  later(600, () => tap.classList.remove('on'));
+}
+
+function swipe() {
+  tap.classList.remove('on', 'swipe');
+  tap.style.left = '55%';
+  void tap.offsetWidth;
+  tap.classList.add('swipe');
+  later(600, () => tap.classList.remove('swipe'));
 }
 
 function type(el, text, from, perChar) {
   const chars = Array.from(text);
   later(from, () => el.classList.add('typing'));
   chars.forEach((_, i) => later(from + (i + 1) * perChar, () => { el.textContent = chars.slice(0, i + 1).join(''); }));
-  later(from + chars.length * perChar + 500, () => el.classList.remove('typing'));
+  later(from + chars.length * perChar + 400, () => el.classList.remove('typing'));
   return from + chars.length * perChar;
-}
-
-function showBlock([title, note, until]) {
-  blockText.classList.add('block-swap');
-  later(300, () => {
-    $('[data-block-title]').textContent = title;
-    $('[data-block-note]').textContent = note;
-    $('[data-block-until]').textContent = `Blocked until ${until}`;
-    blockText.classList.remove('block-swap');
-  });
 }
 
 function resetCreate() {
@@ -55,39 +53,65 @@ function resetCreate() {
   $('[data-ng-daily]').classList.add('on');
   $('[data-ng-weekly]').classList.remove('on');
   $('[data-ng-days]').classList.remove('open');
-  phone.querySelectorAll('[data-ng-days] span').forEach(day => day.classList.remove('on'));
+  $$('[data-ng-days] span').forEach(day => day.classList.remove('on'));
   $('[data-ng-start]').textContent = '12:00 PM';
   $('[data-ng-end]').textContent = '1:00 PM';
-  phone.querySelectorAll('.ng-pill').forEach(pill => pill.classList.remove('on'));
+  $$('.ng-pill').forEach(pill => pill.classList.remove('on'));
   const save = $('[data-ng-save]');
   save.textContent = 'Create goal';
   save.classList.remove('done', 'pressed');
 }
 
+function setBlock(goal) {
+  $('[data-block-title]').textContent = `Day 1 of ${goal.name}`;
+  $('[data-block-note]').textContent = `“${goal.note}”`;
+  $('[data-block-until]').textContent = `Blocked until ${goal.end}`;
+}
+
+// One goal from creation to its block screen. Returns how long it takes.
+function playGoal(goal, at, feedIndex) {
+  later(at, () => { resetCreate(); stage('goals'); });
+  later(at + 900, () => tapAt(50, 25.6));                  // "Create a goal"
+  later(at + 1200, () => stage('create'));
+  let t = type($('[data-ng-name]'), goal.name, at + 1800, 110);
+  t = type($('[data-ng-note]'), goal.note, t + 350, 45);
+  later(t + 500, () => { $('[data-ng-scroll]').style.transform = 'translateY(calc(var(--u) * -150))'; });
+  t += 1200;
+  if (goal.days) {
+    later(t, () => { tapAt(81, 18); $('[data-ng-weekly]').classList.add('on'); $('[data-ng-daily]').classList.remove('on'); $('[data-ng-days]').classList.add('open'); });
+    goal.days.forEach((day, i) => later(t + 500 + i * 220, () => $$('[data-ng-days] span')[day].classList.add('on')));
+    t += 600 + goal.days.length * 220;
+  }
+  later(t + 300, () => { const pill = $('[data-ng-start]'); pill.textContent = goal.start; pill.classList.add('on'); });
+  later(t + 650, () => { const pill = $('[data-ng-end]'); pill.textContent = goal.end; pill.classList.add('on'); });
+  const saveAt = t + 1200;
+  // Create goal sits a little higher when the weekday row is closed.
+  later(saveAt, () => { tapAt(50, goal.days ? 53 : 48.5); $('[data-ng-save]').classList.add('pressed'); });
+  later(saveAt + 200, () => { const save = $('[data-ng-save]'); save.classList.remove('pressed'); save.classList.add('done'); save.textContent = 'Saved ✓'; });
+  // Later that day: scrolling a video app, a minute before the goal.
+  const feedAt = saveAt + 1000;
+  const track = $('[data-feed-track]');
+  const time = $('[data-feed-time]');
+  later(feedAt, () => {
+    time.textContent = goal.before; time.classList.remove('flip');
+    track.style.transition = 'none'; track.style.transform = `translateY(-${feedIndex}00%)`;
+    void track.offsetWidth; track.style.transition = '';
+    stage('feed');
+  });
+  [700, 1500, 2300].forEach((ms, i) => later(feedAt + ms, () => { swipe(); track.style.transform = `translateY(-${(feedIndex + i + 1) % 5}00%)`; }));
+  later(feedAt + 2900, () => { time.textContent = goal.now; time.classList.add('flip'); });
+  later(feedAt + 3300, () => { setBlock(goal); stage('block'); });
+  return feedAt + 3300 + 2800 - at;
+}
+
 function play() {
   stop();
   running = true;
-  resetCreate();
   stage('home');
-  later(2200, () => stage('goals'));
-  later(3500, () => tapAt(50, 25.6));                      // "Create a goal"
-  later(3900, () => stage('create'));
-  let t = type($('[data-ng-name]'), NEW_GOAL.name, 4600, 160);
-  t = type($('[data-ng-note]'), NEW_GOAL.note, t + 500, 70);
-  // Scroll down to the days and times.
-  later(t + 700, () => { $('[data-ng-scroll]').style.transform = 'translateY(calc(var(--u) * -150))'; });
-  later(t + 1500, () => { tapAt(81, 18); $('[data-ng-weekly]').classList.add('on'); $('[data-ng-daily]').classList.remove('on'); $('[data-ng-days]').classList.add('open'); });
-  NEW_GOAL.days.forEach((day, i) => later(t + 2100 + i * 380, () => phone.querySelectorAll('[data-ng-days] span')[day].classList.add('on')));
-  later(t + 3400, () => { const pill = $('[data-ng-start]'); pill.textContent = NEW_GOAL.start; pill.classList.add('on'); });
-  later(t + 3800, () => { const pill = $('[data-ng-end]'); pill.textContent = NEW_GOAL.end; pill.classList.add('on'); });
-  later(t + 4500, () => { tapAt(50, 53); $('[data-ng-save]').classList.add('pressed'); });
-  later(t + 4700, () => { const save = $('[data-ng-save]'); save.classList.remove('pressed'); save.classList.add('done'); save.textContent = 'Saved ✓'; });
-  // Then, when you open a distracting app during a goal:
-  let b = t + 5500;
-  later(b, () => { showBlock(BLOCKS[0]); stage('block'); });
-  BLOCKS.slice(1).forEach((block, i) => later(b + 2700 * (i + 1), () => showBlock(block)));
-  later(b + 2700 * BLOCKS.length, () => stage('home'));
-  later(b + 2700 * BLOCKS.length + 600, play);
+  let at = 1800;
+  GOALS.forEach((goal, i) => { at += playGoal(goal, at, i % 2); });
+  later(at, () => stage('home'));
+  later(at + 1800, play);
 }
 
 function stop() {
@@ -98,7 +122,7 @@ function stop() {
 
 function showStill() {
   stop();
-  showBlock(BLOCKS[1]);
+  setBlock(GOALS[0]);
   stage('block');
 }
 
