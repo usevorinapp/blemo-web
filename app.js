@@ -1,6 +1,7 @@
 // Hero phone walkthrough, like an App Store preview. For each of four goals:
 // Your goals → tap "Create a goal" → type its name and note → scroll to the days and times → Create goal →
 // later, scrolling a video app → the clock reaches the goal time → Blemo's block screen pops up with that note.
+// After the first goal, Return to Blemo opens that goal's trail.
 // It runs while the phone is on screen. With reduced motion it simply shows one block screen.
 const phone = document.getElementById('phone-preview');
 const tap = phone.querySelector('[data-tap]');
@@ -10,10 +11,10 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const blockText = $('[data-block-text]');
 
 const GOALS = [
-  { name: 'Gym', note: 'Gym time. Let’s go 💪', days: [1, 3, 5], start: '7:00 AM', end: '8:00 AM', before: '6:59' , now: '7:00' },
-  { name: 'Piano', note: 'Learn a little piano today 🎹', days: null, start: '5:30 PM', end: '6:00 PM', before: '5:29', now: '5:30' },
-  { name: 'Walk the dog', note: 'Take Max for a walk 🐕', days: null, start: '6:30 PM', end: '7:00 PM', before: '6:29', now: '6:30' },
-  { name: 'SAT Prep', note: 'SAT prep time 📚', days: [0, 1, 2, 3, 4], start: '9:00 PM', end: '10:00 PM', before: '8:59', now: '9:00' },
+  { name: 'Gym', day: 8, note: 'Gym time. Let’s go 💪', days: [1, 3, 5], start: '7:00 AM', end: '8:00 AM', before: '6:59' , now: '7:00' },
+  { name: 'Piano', day: 4, note: 'Learn a little piano today 🎹', days: null, start: '5:30 PM', end: '6:00 PM', before: '5:29', now: '5:30' },
+  { name: 'Walk the dog', day: 12, note: 'Take Max for a walk 🐕', days: null, start: '6:30 PM', end: '7:00 PM', before: '6:29', now: '6:30' },
+  { name: 'SAT Prep', day: 21, note: 'SAT prep time 📚', days: [0, 1, 2, 3, 4], start: '9:00 PM', end: '10:00 PM', before: '8:59', now: '9:00' },
 ];
 let timers = [];
 let running = false;
@@ -63,13 +64,13 @@ function resetCreate() {
 }
 
 function setBlock(goal) {
-  $('[data-block-title]').textContent = `Day 1 of ${goal.name}`;
+  $('[data-block-title]').textContent = `Day ${goal.day} of ${goal.name}`;
   $('[data-block-note]').textContent = `“${goal.note}”`;
   $('[data-block-until]').textContent = `Blocked until ${goal.end}`;
 }
 
 // One goal from creation to its block screen. Returns how long it takes.
-function playGoal(goal, at, feedIndex) {
+function playGoal(goal, at, feedIndex, showTrail) {
   later(at, () => { resetCreate(); stage('goals'); });
   later(at + 900, () => tapAt(50, 25.6));                  // "Create a goal"
   later(at + 1200, () => stage('create'));
@@ -101,7 +102,11 @@ function playGoal(goal, at, feedIndex) {
   [700, 1500, 2300].forEach((ms, i) => later(feedAt + ms, () => { swipe(); track.style.transform = `translateY(-${(feedIndex + i + 1) % 5}00%)`; }));
   later(feedAt + 2900, () => { time.textContent = goal.now; time.classList.add('flip'); });
   later(feedAt + 3300, () => { setBlock(goal); stage('block'); });
-  return feedAt + 3300 + 2800 - at;
+  if (!showTrail) return feedAt + 3300 + 2800 - at;
+  // Return to Blemo, then the goal's trail: each day done is a step toward the next flag.
+  later(feedAt + 5300, () => tapAt(50, 88));
+  later(feedAt + 5600, () => stage('trail'));
+  return feedAt + 5600 + 3600 - at;
 }
 
 function play() {
@@ -109,7 +114,7 @@ function play() {
   running = true;
   stage('home');
   let at = 1800;
-  GOALS.forEach((goal, i) => { at += playGoal(goal, at, i % 2); });
+  GOALS.forEach((goal, i) => { at += playGoal(goal, at, i % 2, i === 0); });
   later(at, () => stage('home'));
   later(at + 1800, play);
 }

@@ -120,7 +120,7 @@ details[open] summary::after{content:"−"}
 /* Hero phone walkthrough: Home, Your goals, New goal (typed and scrolled), block screens, back Home. */
 .phone{--u:calc(100cqw/390)}
 .phone .phone-screen{position:absolute;inset:0;opacity:0;transform:translateX(6%);transition:opacity .4s ease,transform .5s var(--ease);pointer-events:none}
-.phone[data-stage="home"] [data-screen="home"],.phone[data-stage="goals"] [data-screen="goals"],.phone[data-stage="create"] [data-screen="create"],.phone[data-stage="block"] .block-screen,.phone[data-stage="feed"] [data-screen="feed"],.phone[data-stage="block"] [data-screen="feed"]{opacity:1;transform:none}
+.phone[data-stage="home"] [data-screen="home"],.phone[data-stage="goals"] [data-screen="goals"],.phone[data-stage="create"] [data-screen="create"],.phone[data-stage="trail"] [data-screen="trail"],.phone[data-stage="block"] .block-screen,.phone[data-stage="feed"] [data-screen="feed"],.phone[data-stage="block"] [data-screen="feed"]{opacity:1;transform:none}
 .phone [data-screen="create"]{transform:translateY(100%);transition:transform .55s var(--ease),opacity .2s ease}
 .phone .block-screen{transform:scale(.94)}
 .tap-dot{position:absolute;width:calc(var(--u)*46);height:calc(var(--u)*46);border-radius:50%;background:#ffffffa6;border:calc(var(--u)*3) solid #fff;box-shadow:0 0 calc(var(--u)*10) #0003;transform:translate(-50%,-50%) scale(1.5);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
@@ -191,3 +191,5 @@ details[open] summary::after{content:"−"}
 .feed-sys b{margin-left:calc(var(--u)*6);width:calc(var(--u)*24);height:calc(var(--u)*11);border-radius:calc(var(--u)*3);border:calc(var(--u)*1.5) solid #fff;background:linear-gradient(90deg,#fff 75%,transparent 75%) content-box;padding:calc(var(--u)*1.5)}
 .tap-dot.swipe{opacity:1;transform:translate(-50%,-50%);animation:swipe-up .6s ease-in-out}
 @keyframes swipe-up{from{top:72%}to{top:38%;opacity:.2}}
+.phone[data-stage="trail"] [data-screen="trail"]{animation:trail-in 3.2s ease-out both}
+@keyframes trail-in{from{transform:scale(1.12) translateY(-6%)}to{transform:none}}
