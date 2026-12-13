@@ -117,24 +117,52 @@ details[open] summary::after{content:"−"}
 }
 @media(max-width:365px){.bottom-cta img{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-/* Hero phone story: iPhone home screen, a tap on a distracting app, then Blemo's block screen. */
-.phone .phone-screen{position:absolute;inset:0}
-.springboard{background:linear-gradient(165deg,#bfe3c9 0%,#8cc7a4 45%,#4f8f73 100%);font-family:system-ui,-apple-system,sans-serif;transition:transform .45s var(--ease),filter .45s var(--ease)}
-.sb-status{position:absolute;top:0;left:0;right:0;height:11%;display:flex;align-items:center;justify-content:space-between;padding:0 9cqw 0 11cqw;color:#fff;font-size:4.6cqw;font-weight:700}
-.sb-status .block-island{position:static;width:30%;height:34%;transform:translateX(2cqw)}
-.sb-battery{width:7.5cqw;height:3.6cqw;border:.5cqw solid #fff;border-radius:1.2cqw;background:linear-gradient(90deg,#fff 70%,transparent 70%) content-box;padding:.4cqw}
-.sb-grid{position:absolute;top:15%;left:6cqw;right:6cqw;display:grid;grid-template-columns:repeat(4,1fr);row-gap:5.5cqw;justify-items:center}
-.sb-app{display:flex;flex-direction:column;align-items:center;gap:1.4cqw}
-.sb-icon{display:grid;place-items:center;width:15.5cqw;height:15.5cqw;border-radius:3.8cqw;font-size:8cqw;line-height:1;box-shadow:0 .8cqw 1.6cqw #1d3a2a33;overflow:hidden;transition:transform .2s ease}
-.sb-icon img{width:100%;height:100%;object-fit:cover}
-.sb-name{color:#fff;font-size:3.1cqw;font-weight:600;text-shadow:0 .3cqw .8cqw #0004}
-.sb-dock{position:absolute;left:4cqw;right:4cqw;bottom:3.5%;height:21cqw;border-radius:7cqw;background:#ffffff4d;backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:space-around;padding:0 3cqw}
-.sb-finger{position:absolute;width:13cqw;height:13cqw;border-radius:50%;background:#ffffffb3;border:.7cqw solid #fff;box-shadow:0 0 0 0 #ffffff80;opacity:0;transform:translate(-50%,-50%) scale(1.4);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
-.phone[data-stage="tap"] .sb-finger,.phone[data-stage="open"] .sb-finger{opacity:1;transform:translate(-50%,-50%) scale(1);animation:tap-ring .6s ease-out .15s}
-.phone[data-stage="tap"] .sb-target .sb-icon{transform:scale(.88)}
-.phone[data-stage="open"] .springboard{transform:scale(1.08);filter:blur(1px)}
-.phone[data-stage="open"] .sb-finger{opacity:0}
-.phone .block-screen{opacity:0;transform:scale(.18);transition:opacity .3s ease,transform .45s var(--ease);pointer-events:none}
-.phone[data-stage="open"] .block-screen{opacity:1;transform:none}
-@keyframes tap-ring{from{box-shadow:0 0 0 0 #ffffffb3}to{box-shadow:0 0 0 7cqw #fff0}}
-@media(prefers-reduced-motion:reduce){.phone .block-screen{transition:none}}
+/* Hero phone walkthrough: Home, Your goals, New goal (typed and scrolled), block screens, back Home. */
+.phone{--u:calc(100cqw/390)}
+.phone .phone-screen{position:absolute;inset:0;opacity:0;transform:translateX(6%);transition:opacity .4s ease,transform .5s var(--ease);pointer-events:none}
+.phone[data-stage="home"] [data-screen="home"],.phone[data-stage="goals"] [data-screen="goals"],.phone[data-stage="create"] [data-screen="create"],.phone[data-stage="block"] .block-screen{opacity:1;transform:none}
+.phone [data-screen="create"]{transform:translateY(100%);transition:transform .55s var(--ease),opacity .2s ease}
+.phone .block-screen{transform:scale(.94)}
+.tap-dot{position:absolute;width:calc(var(--u)*46);height:calc(var(--u)*46);border-radius:50%;background:#ffffffa6;border:calc(var(--u)*3) solid #fff;box-shadow:0 0 calc(var(--u)*10) #0003;transform:translate(-50%,-50%) scale(1.5);opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease}
+.tap-dot.on{opacity:1;transform:translate(-50%,-50%) scale(1);animation:tap-ring .55s ease-out .1s}
+@keyframes tap-ring{from{box-shadow:0 0 0 0 #ffffffcc}to{box-shadow:0 0 0 calc(var(--u)*26) #fff0}}
+.new-goal{background:#FCF8ED;color:#173E2E;font-family:Nunito,system-ui,sans-serif;overflow:hidden}
+.new-goal .block-island{z-index:3}
+.ng-header{position:absolute;top:0;left:0;right:0;height:calc(var(--u)*98);padding:calc(var(--u)*54) calc(var(--u)*16) 0;background:#FCF8ED;display:flex;align-items:center;justify-content:space-between;z-index:2;box-sizing:border-box}
+.ng-header>span{width:calc(var(--u)*36);height:calc(var(--u)*36)}
+.ng-close{display:grid;place-items:center;border-radius:50%;background:#EFECDF;color:#3D5A47;font-size:calc(var(--u)*16)}
+.ng-header b{font-weight:900;font-size:calc(var(--u)*17)}
+.ng-scroll{position:absolute;top:calc(var(--u)*102);left:calc(var(--u)*18);right:calc(var(--u)*18);transition:transform .9s var(--ease)}
+.ng-hero{border-radius:calc(var(--u)*28);background:#E8F1DF;padding:calc(var(--u)*20) calc(var(--u)*20) calc(var(--u)*18)}
+.ng-name{font-weight:900;font-size:calc(var(--u)*28);line-height:1.2;min-height:1.2em}
+.ng-name:empty::before,.ng-bubble:empty::before{content:attr(data-placeholder);color:#8FA88E}
+.ng-say{display:flex;align-items:flex-end;gap:calc(var(--u)*6);margin-top:calc(var(--u)*16)}
+.ng-say img{width:calc(var(--u)*66);height:auto;flex:none}
+.ng-bubble{flex:1;margin-bottom:calc(var(--u)*14);min-height:calc(var(--u)*44);border-radius:calc(var(--u)*20) calc(var(--u)*20) calc(var(--u)*20) calc(var(--u)*6);background:#FFFDF7;padding:calc(var(--u)*10) calc(var(--u)*14);font-size:calc(var(--u)*15);line-height:1.4;color:#2C4A38;box-shadow:0 calc(var(--u)*2) calc(var(--u)*8) #28462814}
+.ng-bubble:empty{border:calc(var(--u)*1.5) dashed #A9C79B;background:#FBFDF7}
+.typing::after{content:"";display:inline-block;width:calc(var(--u)*2);height:1em;margin-left:1px;vertical-align:-.12em;background:#32845C;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.ng-group{margin-top:calc(var(--u)*16);border-radius:calc(var(--u)*24);background:#FFFDF7;border:1px solid #EFE8D8;padding:0 calc(var(--u)*16);box-shadow:0 calc(var(--u)*3) calc(var(--u)*12) #3c46280f}
+.ng-row{display:flex;align-items:center;gap:calc(var(--u)*12);min-height:calc(var(--u)*60);border-top:1px solid #E3DFD0}
+.ng-row:first-child{border-top:0}
+.ng-icon{display:grid;place-items:center;width:calc(var(--u)*30);height:calc(var(--u)*30);border-radius:calc(var(--u)*8);flex:none}
+.ng-icon svg{width:62%;height:62%;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ng-label{flex:1;font-size:calc(var(--u)*16)}
+.ng-label small{display:block;font-size:calc(var(--u)*12);color:#687262;font-weight:600}
+.ng-seg{display:flex;padding:calc(var(--u)*3);border-radius:calc(var(--u)*12);background:#F3F1E7;font-size:calc(var(--u)*14);color:#687262}
+.ng-seg span{padding:calc(var(--u)*6) calc(var(--u)*13);border-radius:calc(var(--u)*9);transition:background .25s,color .25s}
+.ng-seg .on{background:#FFFDF7;color:#173E2E;box-shadow:0 1px calc(var(--u)*4) #28321e26}
+.ng-days{display:flex;justify-content:space-between;gap:calc(var(--u)*4);padding:0 0 0 calc(var(--u)*44);max-height:0;overflow:hidden;transition:max-height .4s var(--ease),padding .4s var(--ease)}
+.ng-days.open{max-height:calc(var(--u)*60);padding-bottom:calc(var(--u)*14)}
+.ng-days span{display:grid;place-items:center;width:calc(var(--u)*34);height:calc(var(--u)*34);border-radius:50%;background:#F3F1E7;font-size:calc(var(--u)*13);color:#5F6A59;transition:background .2s,color .2s,transform .2s}
+.ng-days span.on{background:#32845C;color:#fff;transform:scale(1.06)}
+.ng-pill{font-weight:800;font-size:calc(var(--u)*16);padding:calc(var(--u)*6) calc(var(--u)*10);border-radius:calc(var(--u)*10);background:#F3F1E7;transition:background .25s}
+.ng-pill.on{background:#E2EED8;color:#225c42}
+.ng-dur{font-size:calc(var(--u)*13);color:#687262}
+.ng-switch{width:calc(var(--u)*51);height:calc(var(--u)*31);border-radius:99px;background:#D8DDCF;position:relative}
+.ng-switch::after{content:"";position:absolute;top:calc(var(--u)*2);left:calc(var(--u)*2);width:calc(var(--u)*27);height:calc(var(--u)*27);border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003}
+.ng-primary{margin-top:calc(var(--u)*22);height:calc(var(--u)*54);border-radius:99px;display:grid;place-items:center;background:#2A5A43;color:#fff;font-weight:900;font-size:calc(var(--u)*17);transition:transform .15s,background .3s}
+.ng-primary.pressed{transform:scale(.96)}
+.ng-primary.done{background:#32845C}
+.ng-auto{margin-top:calc(var(--u)*12);text-align:center;font-size:calc(var(--u)*13);color:#687262}
+@media(prefers-reduced-motion:reduce){.phone .phone-screen{transition:none}}
