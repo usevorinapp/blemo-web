@@ -223,7 +223,7 @@ details[open] summary::after{content:"−"}
 .pg-goal span{display:block;font-size:calc(var(--u)*14);font-weight:800;color:#C7652E}
 .pg-segs{display:flex;gap:calc(var(--u)*5);margin-top:calc(var(--u)*6)}
 .pg-segs i{display:block;width:calc(var(--u)*30);height:calc(var(--u)*9);border-radius:99px;background:#EEEBE3;transition:background .3s calc(.8s + var(--d))}
-.pg-tabs{position:absolute;left:0;right:0;padding-left:calc(var(--u)*18);padding-right:calc(var(--u)*18);bottom:0;height:calc(var(--u)*84);background:#FFFDF7;border-top:1px solid #EFE9DA;display:flex;justify-content:space-around;padding-top:calc(var(--u)*10);box-sizing:border-box;font-size:calc(var(--u)*11);font-weight:800;color:#8E978F}
+.pg-tabs{position:absolute;left:0;right:0;padding-left:calc(var(--u)*18);padding-right:calc(var(--u)*18);bottom:0;height:calc(var(--u)*84);background:#FFFDF7;border-top:1px solid #EFE9DA;display:flex;justify-content:space-around;align-items:flex-start;gap:0;padding-top:calc(var(--u)*10);box-sizing:border-box;font-size:calc(var(--u)*11);font-weight:800;color:#8E978F}
 .pg-tabs span{display:grid;justify-items:center;gap:calc(var(--u)*3);width:calc(var(--u)*64)}
 .pg-tabs svg{width:calc(var(--u)*22);height:calc(var(--u)*22);fill:currentColor}
 .pg-tabs .on{color:#1F3D2E}
