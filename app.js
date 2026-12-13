@@ -1,5 +1,5 @@
 const phone = document.getElementById('phone-preview');
-const screens = [...phone.querySelectorAll('img')];
+const screens = [...phone.querySelectorAll('[data-preview-screen]')];
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finalScreen = screens.length - 1;
 const timers = [];

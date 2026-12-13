@@ -42,15 +42,21 @@ h1 em{color:#317451;font-style:normal}
 .store-note span{padding-inline:.23rem}
 .preview{position:relative;min-width:0}
 .garden{position:relative;isolation:isolate;height:clamp(30rem,46vw,38rem)}
-.phone{position:absolute;top:50%;left:49%;width:clamp(13rem,21vw,17.2rem);max-width:59%;aspect-ratio:600/1290;border:.38rem solid #18392d;border-radius:clamp(1.6rem,3vw,2.7rem);overflow:hidden;background:#f8f5e9;box-shadow:0 1.5rem 2.5rem #365e4259,0 0 0 .18rem #f5ffdf;transform:translate(-50%,-50%) rotate(-6deg);animation:phone-in .9s var(--ease) both}
-.phone img{width:100%;height:100%;object-fit:cover}
-.phone img[hidden]{display:none}
-.phone img.screen-enter{animation:screen-in .28s var(--ease) both}
-.hero-mascot{position:absolute;left:4.5%;bottom:7%;width:clamp(5.25rem,10.5vw,8.2rem);height:auto;filter:drop-shadow(0 .38rem .37rem #28482d31);animation:mascot-in .85s .24s var(--ease) both,mascot-bob 3.4s 1.2s ease-in-out 2}
-@keyframes phone-in{from{opacity:0;transform:translate(-50%,-43%) rotate(-10deg)}to{opacity:1;transform:translate(-50%,-50%) rotate(-6deg)}}
-@keyframes screen-in{from{opacity:.35;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}
-@keyframes mascot-in{from{opacity:0;transform:translateY(1.2rem) scale(.87)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes mascot-bob{50%{transform:translateY(-.35rem) rotate(-2deg)}}
+.phone{position:absolute;top:50%;left:50%;container-type:inline-size;width:clamp(13rem,21vw,17.2rem);max-width:59%;aspect-ratio:600/1290;border:.38rem solid #18392d;border-radius:clamp(1.6rem,3vw,2.7rem);overflow:hidden;background:#f8f5e9;box-shadow:0 1.5rem 2.5rem #365e4259,0 0 0 .18rem #f5ffdf;transform:translate(-50%,-50%);animation:phone-in .9s var(--ease) both}
+.phone-screen{display:block;width:100%;height:100%;object-fit:cover}
+.phone-screen[hidden]{display:none}
+.phone-screen.screen-enter{animation:screen-in .28s var(--ease) both}
+.block-screen{position:relative;background:#f7f6f2;color:#193d2d;font-family:system-ui,sans-serif;text-align:center}
+.block-island{position:absolute;top:3%;left:35%;width:30%;height:3.7%;border-radius:999px;background:#111}
+.block-copy{position:absolute;top:15%;left:5%;right:5%;display:flex;flex-direction:column;align-items:center;gap:2.4cqw;font-size:7.3cqw;line-height:1.22;color:#4b6253}
+.block-copy img{width:25cqw;height:25cqw;object-fit:contain;margin-bottom:2cqw}
+.block-copy strong{font-size:8.2cqw;letter-spacing:-.035em;color:#193d2d}
+.block-until{margin-top:7cqw}
+.block-actions{position:absolute;left:0;right:0;bottom:9%;display:grid;justify-items:center;gap:2.6cqw;font-size:4.7cqw;font-weight:600}
+.block-actions span{display:grid;place-items:center;min-height:9cqw;width:49%;border-radius:999px;background:#285540;color:#fff}
+.block-actions span+span{background:#dddeda;color:#315446}
+@keyframes phone-in{from{opacity:0;transform:translate(-50%,-43%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@keyframes screen-in{from{opacity:.35}to{opacity:1}}
 .how{padding-block:clamp(3rem,8vw,6rem);background:#f0f1e2;border-block:1px solid var(--line)}
 .section-intro{max-width:44rem;margin:0 auto 2.4rem;text-align:center}
 .section-intro .eyebrow{justify-content:center}

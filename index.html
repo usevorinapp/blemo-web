@@ -44,12 +44,20 @@
       <div class="preview">
         <div class="garden">
           <div class="phone" id="phone-preview" role="img" aria-label="Blemo iPhone preview: a reading routine, daily app limits, a goal trail, and the block screen with your personal note.">
-            <img src="assets/home.webp" width="600" height="1290" alt="" fetchpriority="high">
-            <img src="assets/limits.webp" width="540" height="1161" alt="" hidden>
-            <img src="assets/trail.webp" width="540" height="1161" alt="" hidden>
-            <img src="assets/blocked.webp" width="540" height="1161" alt="" hidden>
+            <img class="phone-screen" data-preview-screen src="assets/home.webp" width="600" height="1290" alt="" fetchpriority="high">
+            <img class="phone-screen" data-preview-screen src="assets/limits.webp" width="540" height="1161" alt="" hidden>
+            <img class="phone-screen" data-preview-screen src="assets/trail.webp" width="540" height="1161" alt="" hidden>
+            <div class="phone-screen block-screen" data-preview-screen hidden aria-hidden="true">
+              <span class="block-island"></span>
+              <div class="block-copy">
+                <img src="assets/proud.webp" width="80" height="80" alt="">
+                <strong>Day 8 of Study</strong>
+                <span>“Time for Harry Potter 🧙”</span>
+                <span class="block-until">Blocked until 4:00 PM</span>
+              </div>
+              <div class="block-actions"><span>Okay</span><span>Return to Blemo</span></div>
+            </div>
           </div>
-          <img src="assets/blemo.webp" class="hero-mascot" alt="" width="140" height="140">
         </div>
       </div>
     </section>
