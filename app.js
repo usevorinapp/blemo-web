@@ -1,7 +1,7 @@
 // Hero phone walkthrough, like an App Store preview. For each of four goals:
 // Your goals → tap "Create a goal" → type its name and note → scroll to the days and times → Create goal →
 // later, scrolling a video app → the clock reaches the goal time → Blemo's block screen pops up with that note.
-// After the first goal, Return to Blemo opens that goal's trail.
+// After the first goal, Return to Blemo opens that goal's trail; after the second, the Progress page.
 // It runs while the phone is on screen. With reduced motion it simply shows one block screen.
 const phone = document.getElementById('phone-preview');
 const tap = phone.querySelector('[data-tap]');
@@ -70,7 +70,7 @@ function setBlock(goal) {
 }
 
 // One goal from creation to its block screen. Returns how long it takes.
-function playGoal(goal, at, feedIndex, showTrail) {
+function playGoal(goal, at, feedIndex, after) {
   later(at, () => { resetCreate(); stage('goals'); });
   later(at + 900, () => tapAt(50, 25.6));                  // "Create a goal"
   later(at + 1200, () => stage('create'));
@@ -102,11 +102,19 @@ function playGoal(goal, at, feedIndex, showTrail) {
   [700, 1500, 2300].forEach((ms, i) => later(feedAt + ms, () => { swipe(); track.style.transform = `translateY(-${(feedIndex + i + 1) % 5}00%)`; }));
   later(feedAt + 2900, () => { time.textContent = goal.now; time.classList.add('flip'); });
   later(feedAt + 3300, () => { setBlock(goal); stage('block'); });
-  if (!showTrail) return feedAt + 3300 + 2800 - at;
-  // Return to Blemo, then the goal's trail: each day done is a step toward the next flag.
+  if (!after) return feedAt + 3300 + 2800 - at;
+  // Return to Blemo, then the goal's trail (each day done is a step toward the next flag)
+  // or the Progress page (protected hours, the week's bars, every goal's streak).
   later(feedAt + 5300, () => tapAt(50, 88));
-  later(feedAt + 5600, () => stage('trail'));
-  return feedAt + 5600 + 3600 - at;
+  later(feedAt + 5600, () => { stage(after); if (after === 'progress') countHours(); });
+  return feedAt + 5600 + (after === 'progress' ? 4400 : 3600) - at;
+}
+
+// Count the Progress page's protected time up to 60h 12m.
+function countHours() {
+  const el = $('[data-pg-hours]');
+  const total = 60 * 60 + 12;
+  for (let i = 0; i <= 24; i += 1) later(200 + i * 45, () => { const m = Math.round(total * (1 - (1 - i / 24) ** 3)); el.textContent = `${Math.floor(m / 60)}h ${m % 60}m`; });
 }
 
 function play() {
@@ -114,7 +122,7 @@ function play() {
   running = true;
   stage('home');
   let at = 1800;
-  GOALS.forEach((goal, i) => { at += playGoal(goal, at, i % 2, i === 0); });
+  GOALS.forEach((goal, i) => { at += playGoal(goal, at, i % 2, ['trail', 'progress'][i]); });
   later(at, () => stage('home'));
   later(at + 1800, play);
 }
